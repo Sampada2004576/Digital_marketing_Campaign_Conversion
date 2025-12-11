@@ -1,86 +1,120 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Digital Marketing Conversion Prediction</title>
+    <title>Conversion Prediction</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            margin: 50px;
+            font-family: Arial;
+            padding: 40px;
+            background-color: #f4f4f4;
         }
-        .form-container {
-            max-width: 600px;
+        .container {
+            width: 400px;
             margin: auto;
-            padding: 20px;
-            border: 1px solid #ccc;
+            background: white;
+            padding: 25px;
             border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
         }
-        .form-container input, .form-container select {
+        input, select {
             width: 100%;
             padding: 10px;
-            margin: 5px 0 20px 0;
-            display: inline-block;
-            border: 1px solid #ccc;
+            margin-top: 8px;
             border-radius: 5px;
-            box-sizing: border-box;
+            border: 1px solid gray;
         }
-        .form-container input[type="submit"] {
-            background-color: #4CAF50;
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
             color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-top: 15px;
             border: none;
+            cursor: pointer;
         }
-        .form-container input[type="submit"]:hover {
-            background-color: #45a049;
+        button:hover {
+            background: #0056b3;
+        }
+        h2 {
+            text-align: center;
         }
         .result {
-            font-size: 1.5em;
-            color: #4CAF50;
             text-align: center;
             margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
         }
     </style>
 </head>
 
 <body>
-    <div class="form-container">
-        <h2>Digital Marketing Conversion Prediction</h2>
+    <div class="container">
+        <h2>Conversion Prediction</h2>
 
-        <form action="/predict" method="post">
+        <form action="/predict" method="POST">
 
-            <label for="Age">Age:</label>
-            <input type="number" name="Age" required>
+            <label>Age:</label>
+            <input type="number" name="Age" min="1" required>
 
-            <label for="Gender">Gender:</label>
+            <label>Gender:</label>
             <select name="Gender" required>
-                <option value="0">Male</option>
-                <option value="1">Female</option>
+                <option value="">-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
             </select>
 
-            <label for="Income">Annual Income (USD):</label>
-            <input type="number" step="0.01" name="Income" required>
+            <label>Income (USD):</label>
+            <input type="number" name="Income" min="0" required>
 
-            <label for="AdSpend">Ad Spend (USD):</label>
-            <input type="number" step="0.01" name="AdSpend" required>
+            <label>Website Visits:</label>
+            <input type="number" name="website_visits" min="0" required>
 
-            <label for="WebsiteVisits">Website Visits:</label>
-            <input type="number" name="WebsiteVisits" required>
+            <label>Pages Per Visit:</label>
+            <input type="number" step="0.01" name="pages_per_visit" min="0" required>
 
-            <label for="PagesPerVisit">Pages Per Visit:</label>
-            <input type="number" step="0.01" name="PagesPerVisit" required>
+            <label>Time on Site (minutes):</label>
+            <input type="number" step="0.01" name="time_on_site" min="0" required>
 
-            <label for="TimeOnSite">Time on Site (minutes):</label>
-            <input type="number" step="0.01" name="TimeOnSite" required>
+            <label>Email Opens:</label>
+            <input type="number" name="email_opens" min="0" required>
 
-            <label for="EmailOpens">Email Opens:</label>
-            <input type="number" name="EmailOpens" required>
+            <label>Email Clicks:</label>
+            <input type="number" name="email_clicks" min="0" required>
 
-            <label for="EmailClicks">Email Clicks:</label>
-            <input type="number" name="EmailClicks" required>
+            <label>Previous Purchases:</label>
+            <input type="number" name="previous_purchases" min="0" required>
 
-            <label for="PreviousPurchases">Previous Purchases:</label>
-            <input type="number" name="PreviousPurchases" required>
+            <label>Loyalty Points:</label>
+            <input type="number" name="loyalty_points" min="0" required>
 
-            <label for="LoyaltyPoints">Loyalty Points:</label>
-            <input type="number" name="LoyaltyPoints" required>
+            <label>Campaign Channel:</label>
+            <select name="campaign_channel" required>
+                <option value="">-- Select Channel --</option>
+                <option value="Email">Email</option>
+                <option value="Social Media">Social Media</option>
+                <option value="SEO">SEO</option>
+                <option value="PPC">PPC</option>
+                <option value="Referral">Referral</option>
+            </select>
 
-            <label for="CampaignChannel">Campaign Channel:</label>
-            <select name="CampaignChannel">
+            <label>Campaign Type:</label>
+            <select name="campaign_type" required>
+                <option value="">-- Select Type --</option>
+                <option value="Awareness">Awareness</option>
+                <option value="Consideration">Consideration</option>
+                <option value="Conversion">Conversion</option>
+                <option value="Retention">Retention</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
