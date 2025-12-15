@@ -1,120 +1,243 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Conversion Prediction</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
-            padding: 40px;
-            background-color: #f4f4f4;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0b1f36, #0f2a44);
         }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 16px;
+        }
+
         .container {
-            width: 400px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px gray;
-        }
-        input, select {
             width: 100%;
-            padding: 10px;
-            margin-top: 8px;
-            border-radius: 5px;
-            border: 1px solid gray;
+            max-width: 900px;
+            background: #ffffff;
+            padding: 32px 36px;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
         }
-        button {
-            width: 100%;
-            padding: 12px;
-            background: #007bff;
-            color: white;
-            font-size: 16px;
-            border-radius: 5px;
-            margin-top: 15px;
-            border: none;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #0056b3;
-        }
+
         h2 {
             text-align: center;
+            margin-bottom: 28px;
+            font-weight: 600;
+            color: #0f172a;
         }
+
+        /* GRID */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            background: #ffffff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 30px;
+            background: #1e88e5;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1565c0;
+        }
+
+        /* RESULT BASE */
         .result {
+            margin-top: 26px;
+            padding: 16px;
             text-align: center;
-            margin-top: 20px;
-            font-size: 20px;
-            font-weight: bold;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* SUCCESS */
+        .result.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* ERROR */
+        .result.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
+
+<div class="page">
     <div class="container">
+
         <h2>Conversion Prediction</h2>
 
         <form action="/predict" method="POST">
 
-            <label>Age:</label>
-            <input type="number" name="Age" min="1" required>
+            <div class="form-grid">
 
-            <label>Gender:</label>
-            <select name="Gender" required>
-                <option value="">-- Select Gender --</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-            </select>
+                <div>
+                    <label>Age</label>
+                    <input type="number" name="Age" min="1" required>
+                </div>
 
-            <label>Income (USD):</label>
-            <input type="number" name="Income" min="0" required>
+                <div>
+                    <label>Gender</label>
+                    <select name="Gender" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
 
-            <label>Website Visits:</label>
-            <input type="number" name="website_visits" min="0" required>
+                <div>
+                    <label>Income (USD)</label>
+                    <input type="number" name="Income" min="0" required>
+                </div>
 
-            <label>Pages Per Visit:</label>
-            <input type="number" step="0.01" name="pages_per_visit" min="0" required>
+                <div>
+                    <label>Website Visits</label>
+                    <input type="number" name="website_visits" min="0" required>
+                </div>
 
-            <label>Time on Site (minutes):</label>
-            <input type="number" step="0.01" name="time_on_site" min="0" required>
+                <div>
+                    <label>Pages Per Visit</label>
+                    <input type="number" step="0.01" name="pages_per_visit" min="0" required>
+                </div>
 
-            <label>Email Opens:</label>
-            <input type="number" name="email_opens" min="0" required>
+                <div>
+                    <label>Time on Site (minutes)</label>
+                    <input type="number" step="0.01" name="time_on_site" min="0" required>
+                </div>
 
-            <label>Email Clicks:</label>
-            <input type="number" name="email_clicks" min="0" required>
+                <div>
+                    <label>Email Opens</label>
+                    <input type="number" name="email_opens" min="0" required>
+                </div>
 
-            <label>Previous Purchases:</label>
-            <input type="number" name="previous_purchases" min="0" required>
+                <div>
+                    <label>Email Clicks</label>
+                    <input type="number" name="email_clicks" min="0" required>
+                </div>
 
-            <label>Loyalty Points:</label>
-            <input type="number" name="loyalty_points" min="0" required>
+                <div>
+                    <label>Previous Purchases</label>
+                    <input type="number" name="previous_purchases" min="0" required>
+                </div>
 
-            <label>Campaign Channel:</label>
-            <select name="campaign_channel" required>
-                <option value="">-- Select Channel --</option>
-                <option value="Email">Email</option>
-                <option value="Social Media">Social Media</option>
-                <option value="SEO">SEO</option>
-                <option value="PPC">PPC</option>
-                <option value="Referral">Referral</option>
-            </select>
+                <div>
+                    <label>Loyalty Points</label>
+                    <input type="number" name="loyalty_points" min="0" required>
+                </div>
 
-            <label>Campaign Type:</label>
-            <select name="campaign_type" required>
-                <option value="">-- Select Type --</option>
-                <option value="Awareness">Awareness</option>
-                <option value="Consideration">Consideration</option>
-                <option value="Conversion">Conversion</option>
-                <option value="Retention">Retention</option>
-            </select>
+                <div>
+                    <label>Campaign Channel</label>
+                    <select name="campaign_channel" required>
+                        <option value="">Select channel</option>
+                        <option value="Email">Email</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="SEO">SEO</option>
+                        <option value="PPC">PPC</option>
+                        <option value="Referral">Referral</option>
+                    </select>
+                </div>
 
-            <button type="submit">Predict</button>
+                <div>
+                    <label>Campaign Type</label>
+                    <select name="campaign_type" required>
+                        <option value="">Select type</option>
+                        <option value="Awareness">Awareness</option>
+                        <option value="Consideration">Consideration</option>
+                        <option value="Conversion">Conversion</option>
+                        <option value="Retention">Retention</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Conversion</button>
         </form>
 
         {% if prediction_text %}
-        <div class="result">{{ prediction_text }}</div>
+        <div class="result 
+            {% if 'NOT' in prediction_text %}
+                error
+            {% else %}
+                success
+            {% endif %}
+        ">
+            {{ prediction_text }}
+        </div>
         {% endif %}
+
     </div>
+</div>
+
 </body>
 </html>
+
+
+
+
+
+
+
 
